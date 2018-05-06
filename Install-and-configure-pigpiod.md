@@ -33,7 +33,7 @@ This will fork pigpiod and run it in the background.  A better way is to run pig
 ### Running as systemd service
 ```bash
 wget https://raw.githubusercontent.com/joan2937/pigpio/master/util/pigpiod.service
-sudo cp pigiod.service /etc/systemd/system
+sudo cp pigpiod.service /etc/systemd/system
 ```
 Henceforth, pigpiod will start and run whenever the system is rebooted.  Note, you will want to edit the service file with your preferred pigpiod configuration.  See all [pigpiod parameter descriptions here](http://abyz.me.uk/rpi/pigpio/pigpiod.html).
 
