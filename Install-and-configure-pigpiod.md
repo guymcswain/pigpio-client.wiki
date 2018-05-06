@@ -10,8 +10,11 @@
 ```
 
 # Running
-
-
+```bash
+sudo pigpiod -s 1 \       # GPIO sampling interval in microseconds
+             -f \         # disable pipe interface (ie PIGS)
+             -n 10.0.0.11 # connect exclusively to this client
+```
 # Running as systemd service
 
 
