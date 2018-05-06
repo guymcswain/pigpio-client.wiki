@@ -1,5 +1,5 @@
-Pigpio Error Codes:
-
+# Pigpio Error Codes:
+```
 #define PI_INIT_FAILED       -1 // gpioInitialise failed
 #define PI_BAD_USER_GPIO     -2 // GPIO not 0-31
 #define PI_BAD_GPIO          -3 // GPIO not 0-53
@@ -152,3 +152,4 @@ Pigpio Error Codes:
 
 #define PI_CUSTOM_ERR_0   -3000
 #define PI_CUSTOM_ERR_999 -3999
+```
