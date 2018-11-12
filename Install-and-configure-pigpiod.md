@@ -7,9 +7,9 @@ pigpiod -v
 This last command display the version of pigpio installed.  If not the latest …
 
 ### Install latest version
-If not already installed, you'll need the build-essentials package
+If not already installed, you'll need the build-essential package
 ```bash
-sudo apt-get install build-essentials
+sudo apt-get install build-essential
 ```
 Next, run the following shell commands and grab a cup of coffee:
 ```bash
