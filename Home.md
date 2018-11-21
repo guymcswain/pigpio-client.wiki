@@ -5,12 +5,16 @@ You'll want to update your Raspberry Pi with V68 of pigpio to get support for ne
 and dead peer removal.
 
 ##  Next planned release v1.1.0
-### New Features
+### Improvements
 - Automatic network socket reconnection on startup (available in `autoreconnect` branch)
 - Dead network socket peer detection with 'disconnected' event (available in `autoreconnect` branch)
-- Pigpio errors returned in descriptive text strings
+- Pigpio errors returned with descriptive text strings
 - Debug messages enabled through environment variable
-- New APIs: `gpio.pwm`, `gpio.clock`
+- Add version to info object
 ### Patches
+- Public API updated to reduce ambiguity.
+- Code base changes to conform to public API.
 - Fix `gpio.notify` updates current level only on first call.
 - Fix exception thrown when `gpio.endNotify` is called without a callback.
+- Fix to update current gpio levels when restarting notifications.
+- Fix pigpio info properties not initialized before 'connected' event.
