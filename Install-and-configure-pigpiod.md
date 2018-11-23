@@ -35,5 +35,31 @@ This will fork pigpiod and run it in the background.  A better way is to run pig
 wget https://raw.githubusercontent.com/joan2937/pigpio/master/util/pigpiod.service
 sudo cp pigpiod.service /etc/systemd/system
 ```
-Henceforth, pigpiod will start and run whenever the system is rebooted.  Note, you will want to edit the service file with your preferred pigpiod configuration.  See all [pigpiod parameter descriptions here](http://abyz.me.uk/rpi/pigpio/pigpiod.html).
+Henceforth, pigpiod will start and run whenever the system is rebooted.  Note, Raspbian ships pigpiod.service with remote connetions disabled (-l option).  You will want to edit the service file to remove the -l option and add your other preferred pigpiod configuration options.  See all [pigpiod parameter descriptions here](http://abyz.me.uk/rpi/pigpio/pigpiod.html).
+
+Here's an example of what I'm currently running:
+
+```
+[Unit]
+Description=Pigpio daemon
+After=network.target syslog.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+StartLimitAction=reboot
+
+[Service]
+Type=simple
+ExecStartPre=/sbin/sysctl -w net.ipv4.tcp_keepalive_time=300
+ExecStartPre=/sbin/sysctl -w net.ipv4.tcp_keepalive_intvl=60
+ExecStartPre=/sbin/sysctl -w net.ipv4.tcp_keepalive_probes=5
+# Don't fork pigpiod
+ExecStart=/usr/local/bin/pigpiod -g
+ExecStop=
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
 
