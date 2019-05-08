@@ -1,5 +1,4 @@
-# API
-### pigpio methods
+## pigpio methods
 
 **`pigpio.getInfo(cb)`**  Returns useful information about rpi hardware and pigpiod.  
 
@@ -14,7 +13,7 @@
 **`pigpio.connect()`**  Re-establishes communication with server after being disconnected.  
 
 
-### gpio basic methods
+## gpio basic methods
 **`gpio.modeSet(mode, cb)`**  Sets the gpio mode to be input or output.  The mode 
 argument must be `string` with a value of `'input'`, `'in'`, `'output'` or `'out'`.
 The optional callback is invoked with either `null` argument on success or `error` 
@@ -33,7 +32,11 @@ PWM or servo pulses are active on the gpio they are switched off. [`gpioWrite`](
 **`gpio.analogWrite(dutyCycle, cb)`**  Set the PWM dutycycle (0-255) on the gpio.  Caution: 
 This will stop all waveform generation. [`gpioPWM`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioPWM).  
 
-### gpio waveform methods
+**`gpio.setServoPulsewidth(pulseWidth, cb)`** Starts servo pulses on gpio. Pulsewidth can be set to 0 (off) and from 500 (most anti-clockwise) to 2500 (most clockwise). Be aware that you can damage your servo when setting a too high pulseWidth. A value of 1500 (mid-point) is a good starting point to check range of your servo. [`gpioServo`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioServo)  
+
+**`gpio.getServoPulsewidth(cb)`** Returns the pulsewidth of gpio as argument to callback. [`gpioGetServoPulsewidth`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioGetServoPulsewidth)  
+
+## gpio waveform methods
 **`gpio.waveClear(cb)`** Clear all waveforms (release DMA control blocks, reset wave IDs). [`gpioWaveClear`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveClear)  
 
 **`gpio.waveCreate(cb)`** Returns the wave id of waveform created from previous calls 
@@ -67,7 +70,7 @@ are made available to the gpio object for convenience and as a reminder that onl
 a single waveform can be active.*  
 *Note: `waveBusy` and `waveNotBusy` return status are global indication of waveform state - not specific to gpio!*  
 
-### gpio notification methods
+## gpio notification methods
 **`gpio.notify(callback)`** Registers the notification function `callback`.  `callback` 
 is invoked whenever the gpio state changes.  Arguments to `callback` are *level* 
 and *tick* where *tick* represents the system's time since boot.  
@@ -75,7 +78,10 @@ and *tick* where *tick* represents the system's time since boot.
 **`gpio.endNotify(cb)`**  Unregisters the notification on gpio. For convenience, 
 a null *tick* value is sent - useful for stream objects that wrap the notifier callback.  
 
-### gpio bit\_bang\_serial methods  
+**`gpio.glitchSet(steady, cb)`** Sets a glitch filter (0-300000) on gpio in microseconds. Only effects notifications.
+[`gpioGlitchFilter`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioGlitchFilter)  
+
+## gpio bit\_bang\_serial methods  
 **`gpio.serialReadOpen(baudRate, dataBits, cb)`** - [`gpioSerialReadOpen`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioSerialReadOpen)   
 
 **`gpio.serialRead(count, cb)`**  Returns cb(null, length, buf). *buf* is Uint8Array
@@ -87,8 +93,8 @@ of length *length*. [`gpioSerialRead`](http://abyz.me.uk/rpi/pigpio/cif.html#gpi
 
 **`waveAddSerial(baud,bits,delay,data,cb)`**  - [`gpioWaveAddSerial`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveAddSerial)
 
-### serialport methods 
-##### Experimental, these APIs may change in the future.  
+## serialport methods 
+### Experimental, these APIs may change in the future.  
 **`serialport.open(baudrate,databits,cb)`**  Argument *baudRate* must be a number
 from 50 to 250000.  Argument *dataBits* must be a number from 1 to 32. If the rx gpio 
 is already open for bit-bang serial read the method will close the gpio and then
@@ -109,4 +115,3 @@ possibility of data corruption.
 
 **`serialport.end(cb)`**  Closes rx gpio for bb_serial_read and changes gpios tx and
 dtr mode to input.  
-

@@ -1,20 +1,12 @@
 # Welcome to the pigpio-client wiki!
-##  Latest pigpio-client release = v1.1.0
+##  Latest pigpio-client release = v1.2.0
 ##  Latest pigpio release = V68
 You'll want to update your Raspberry Pi with V68 of pigpio to get support for network socket keep-alive
 and dead peer removal.
 
-##  v1.1.0
-### Improvements
-- Automatic network socket reconnection on startup (available in `autoreconnect` branch)
-- Dead network socket peer detection with 'disconnected' event (available in `autoreconnect` branch)
-- Pigpio errors returned with descriptive text strings
-- Debug messages enabled through environment variable
-- Add version to info object
-### Patches
-- Public API updated to reduce ambiguity.
-- Code base changes to conform to public API.
-- Fix `gpio.notify` updates current level only on first call.
-- Fix exception thrown when `gpio.endNotify` is called without a callback.
-- Fix to update current gpio levels when restarting notifications.
-- Fix pigpio info properties not initialized before 'connected' event.
+##  v1.2.0
+### New APIs
+- **`gpio.glitchSet(steady, cb)`** Sets a glitch filter (0-300000) on gpio in microseconds. Only effects notifications. [`gpioGlitchFilter`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioGlitchFilter)
+- **`gpio.setServoPulsewidth(pulseWidth, cb)`** Starts servo pulses on gpio. Pulsewidth can be set to 0 (off) and from 500 (most anti-clockwise) to 2500 (most clockwise). Be aware that you can damage your servo when setting a too high pulseWidth. A value of 1500 (mid-point) is a good starting point to check range of your servo. [`gpioServo`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioServo)
+### Documentation cleanup
+- Readme.md: Fix link to pigpio library, fix usage examples, add new APIs.
