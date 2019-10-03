@@ -51,9 +51,12 @@ Polls waveform status at interval msec.  Defaults to 25msec.
 waveform.  *Pulse_t* is a tuple [1, 0, delay] for positive pulse, [0, 1, delay] 
 for negative pulse width = delay. [`gpioWaveAddGeneric`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveAddGeneric).  
 
-**`gpio.waveChainTx([wids], {loop:x, delay:y}, cb)`** Transmit a chain of waves 
-represented by array of wave IDs `wids`.  Options object specifies `loop` and `delay` 
-(between loop) values. [`gpioWaveChain`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveChain)  
+**`gpio.waveChainTx([{loop:x}, {waves: [wids]}, {delay:y}, {repeat:z}], cb)`**
+[`gpioWaveChain`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveChain)   
+Transmit a chain of waves represented by array of wave IDs `[wids]`.  The chain can have **loop**s, be separated by **delay**s and **repeat**ed by inclusion of option objects.  
+  * loop : x, begins a loop.  x can be anything
+  * delay: y, insert of delay of y=0 to 65535 microseconds 
+  * repeat: z, repeat loop z=0 to 65535 times or forever if z=**true** 
 
 **`gpio.waveSendSync(wid, cb)`**  Synchronizes `wid` to the currently active 
 waveform. [`gpioWaveTxSend` with mode set to PI_WAVE_MODE_ONE_SHOT_SYNC.](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveTxSend)    
@@ -62,6 +65,9 @@ waveform. [`gpioWaveTxSend` with mode set to PI_WAVE_MODE_ONE_SHOT_SYNC.](http:/
 
 **`gpio.waveTxAt(cb)`**  Return currently active wave id, no wave being transmitted 
 (9999) or wave not found (9998). [`gpioWaveTxAt`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveTxAt)  
+
+**`gpio.waveTxStop(cb)`**  Aborts the transmission of the current waveform.
+This function is intended to stop a waveform started in repeat mode. [`waveTxStop`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveTxStop)  
 
 **`gpio.waveDelete(wid, cb)`**  Delete the wave id `wid`. [`gpioWaveDelete`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioWaveDelete)  
 
@@ -77,6 +83,9 @@ and *tick* where *tick* represents the system's time since boot.
 
 **`gpio.endNotify(cb)`**  Unregisters the notification on gpio. For convenience, 
 a null *tick* value is sent - useful for stream objects that wrap the notifier callback.  
+
+**`gpio.glitchSet(steady, cb)`** Sets a glitch filter (0-300000) on gpio in microseconds. Only effects notifications.
+[`gpioGlitchFilter`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioGlitchFilter)  
 
 **`gpio.glitchSet(steady, cb)`** Sets a glitch filter (0-300000) on gpio in microseconds. Only effects notifications.
 [`gpioGlitchFilter`](http://abyz.me.uk/rpi/pigpio/cif.html#gpioGlitchFilter)  
