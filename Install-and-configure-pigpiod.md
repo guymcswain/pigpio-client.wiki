@@ -39,7 +39,7 @@ sudo systemctl start pigpiod.service
 ```
 Henceforth, pigpiod will start and run whenever the system is rebooted.  Note, Raspbian ships pigpiod.service with remote connetions disabled (-l option).  You will want to edit the service file to remove the -l option and add your other preferred pigpiod configuration options.  See all [pigpiod parameter descriptions here](http://abyz.me.uk/rpi/pigpio/pigpiod.html).
 
-Here's an example of what I'm currently running:
+Here's an example of what I'm currently running: (*Note the path to the executable shown here is valid for a compiled installation.*)
 
 ```
 [Unit]
